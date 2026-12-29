@@ -54,12 +54,7 @@ releases.forEach((r, i) => {
   if (r.delayed && r.status === 'released') problems.push(`${where}: is released, so remove "delayed"`);
   // (exclusives follow their event's dates on the site, so only regular releases can go out of date)
   if (r.type !== 'Exclusive' && r.status !== 'released' && monthOver(r.release_date)) notes.push(`${r.sku || r.id} ${r.name}: release date ${r.release_date} has passed but the status is still "${r.status}"`);
-  // "check" says how well a release is known: { level, official: [], shops: [], unknown: [], sources: [{ name, url }] }
-  if (!r.check || !['confirmed', 'partial', 'unverified'].includes(r.check.level)) problems.push(`${where}: needs a "check" with the "level" confirmed, partial or unverified`);
-  else {
-    if (r.check.level === 'confirmed' && !(r.check.official || []).length) problems.push(`${where}: is "confirmed", so "official" must say what GTMAX confirmed`);
-    if (!(r.check.sources || []).length || !r.check.sources.every(x => x.name && /^https?:\/\//.test(x.url))) problems.push(`${where}: "check" needs "sources", each with a "name" and a "url"`);
-  }
+  if (r.search !== undefined && typeof r.search !== 'string') problems.push(`${where}: "search" must be text`);
   const id = r.id || r.sku;
   if (!id) problems.push(`${where}: needs a "sku" or an "id"`);
   else if (ids.has(id)) problems.push(`${where}: has the same id as "${ids.get(id)}" (${id})`);

@@ -196,12 +196,3 @@
 @media (prefers-reduced-transparency:reduce){.own-row{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media print{.cbar,.own-row,.gthumbs,.gnav,.gzoom,.gpos,.versions,.cstep,.tback{display:none!important}}
 @media (max-width:350px){.from-list .cstep-n{display:none}}
-
-/* Sources and verification: what GTMAX confirmed, what shops say, and what is not known */
-.check{scroll-margin-top:calc(var(--head-h) + var(--s4))}
-.ckparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s5)}
-.ckpart ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55}
-.ckpart li + li{margin-top:6px}
-.ntag.none{background:var(--panel-2);color:var(--muted)}
-.check .notes-src{line-height:1.9}
-.said{font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--exc);white-space:nowrap}

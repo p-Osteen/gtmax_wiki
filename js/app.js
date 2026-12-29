@@ -40,8 +40,6 @@
   const releaseCell = (r, short) => r.release_date ? dateCell(r.release_date, short) : (r.release_label ? esc(r.release_label) : r.status === 'released' ? 'Released' : 'TBA');
   const statusLabel = s => STATUS[s] || s || '';
 
-  // How well a release is known ("check" in data/releases.json)
-  const CHECK = { confirmed: 'Confirmed by GTMAX', partial: 'Partly confirmed', unverified: 'Unverified' };
   const STATUSES = ['announced', 'preorder', 'released'];
   // Exclusives follow their event's dates. "delayed": true holds one back after its event.
   const hasDates = e => e && /^\d{4}-\d{2}/.test(e.start) && /^\d{4}-\d{2}/.test(e.end);
@@ -95,7 +93,7 @@
   let layout = 'grid';
   try { if (localStorage.getItem('gm-layout') === 'list') layout = 'list'; } catch (e) {}
 
-  const st = { view: 'releases', q: '', basis: 'release', year: '', month: '', type: '', status: '', event: '', make: '', casting: '', check: '', own: '', sort: 'desc' };
+  const st = { view: 'releases', q: '', basis: 'release', year: '', month: '', type: '', status: '', event: '', make: '', casting: '', own: '', sort: 'desc' };
 
   let coll = GM.readColl();
   const ownOf = r => coll[r.id] || '';
@@ -125,7 +123,6 @@
     if (!['desc', 'asc', 'sku'].includes(st.sort)) st.sort = 'desc';
     if (st.type && !['Regular', 'Exclusive'].includes(st.type)) st.type = '';
     if (st.status && ![...STATUSES, 'upcoming', 'live'].includes(st.status)) st.status = '';
-    if (st.check && !CHECK[st.check]) st.check = '';
     if (st.own && (!OWN_LABELS[st.own] || inList())) st.own = '';
   }
   function writeHash() {
@@ -143,7 +140,7 @@
   let search = null, look = { q: null };
   function looking() {
     search ||= carSearch(db.releases, {
-      text: r => { const ev = eventById(r.event); return [r.name, r.casting, 'GT-MAX', r.make, ev && ev.name, ev && ev.location, r.limited, r.sku, ...(r.codes || []), r.barcode, r.packaging, r.description, CHECK[(r.check || {}).level], ...((r.check || {}).shops || []), ...((r.notes && r.notes.variants) || []).map(v => `${v.title} ${v.text || ''}`), r.delayed && r.status !== 'released' ? 'delayed' : ''].join(' '); },
+      text: r => { const ev = eventById(r.event); return [r.name, r.casting, 'GT-MAX', r.make, ev && ev.name, ev && ev.location, r.limited, r.sku, ...(r.codes || []), r.barcode, r.packaging, r.description, r.search, ...((r.notes && r.notes.variants) || []).map(v => `${v.title} ${v.text || ''}`), r.delayed && r.status !== 'released' ? 'delayed' : ''].join(' '); },
       names: r => `${r.name} ${r.make} ${r.casting}`, codes: r => [r.sku, r.id, ...(r.codes || []), r.barcode]
     });
     return look.q === st.q ? look : look = search(st.q);
@@ -157,7 +154,6 @@
     if (st.status && (r.status !== st.status || (st.status === 'preorder' && r.type === 'Exclusive'))) return false;
     if (st.event && r.event !== st.event) return false;
     if (st.make && r.make !== st.make) return false;
-    if (st.check && (r.check || {}).level !== st.check) return false;
     if (st.casting && !castingsOf(r).includes(st.casting)) return false;
     if (st.own === 'missing' ? ownOf(r) === 'have' : st.own && ownOf(r) !== st.own) return false;
     return true;
@@ -211,12 +207,12 @@
     if ($('#q').value !== st.q) $('#q').value = st.q;
     $('#basis').value = st.basis; $('#fYear').value = st.year; $('#fMonth').value = st.month;
     $('#fType').value = st.type; ['upcoming', 'live'].forEach(s => { $(`#fStatus [value="${s}"]`).hidden = st.status !== s && !db.releases.some(r => r.status === s); }); $('#fStatus').value = st.status; $('#fEvent').value = st.event;
-    $('#fMake').value = st.make; $('#fCasting').value = st.casting; $('#fCheck').value = st.check; $('#fOwn').value = st.own; $('#sort').value = st.sort;
+    $('#fMake').value = st.make; $('#fCasting').value = st.casting; $('#fOwn').value = st.own; $('#sort').value = st.sort;
     $('#basis').closest('label').classList.toggle('hidden', inList());
     $('#fType').closest('label').classList.toggle('hidden', st.view === 'regular' || st.view === 'exclusive');
     $('#fOwn').closest('label').classList.toggle('hidden', inList());
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === st.view));
-    const n = ['year', 'month', 'type', 'status', 'event', 'make', 'casting', 'check', 'own'].filter(k => st[k]).length;
+    const n = ['year', 'month', 'type', 'status', 'event', 'make', 'casting', 'own'].filter(k => st[k]).length;
     $('#filtersLbl').innerHTML = n ? `Filters <span class="nbadge">${n}</span>` : 'Filters';
     $('#filtersBtn').classList.toggle('has', n > 0);
 
@@ -229,14 +225,13 @@
     renderChips();
   }
 
-  const CHIP_LABELS = { q: 'Search', year: 'Year', month: 'Month', type: 'Type', status: 'Status', event: 'Event', make: 'Make', casting: 'Model', check: 'Information', own: 'My collection' };
+  const CHIP_LABELS = { q: 'Search', year: 'Year', month: 'Month', type: 'Type', status: 'Status', event: 'Event', make: 'Make', casting: 'Model', own: 'My collection' };
   function chipValue(k) {
     const v = st[k];
     if (k === 'own') return OWN_LABELS[v] || v;
     if (k === 'month') return MONTHS[+v - 1] || v;
     if (k === 'status') return statusLabel(v);
     if (k === 'event') return eventName(v);
-    if (k === 'check') return CHECK[v];
     if (k === 'q') return `“${v}”`;
     return v;
   }
@@ -260,7 +255,7 @@
     return `<a class="card${r.type === 'Exclusive' ? ' exc' : ''}" href="${carUrl(r.id)}" data-id="${esc(r.id)}">
       <div class="thumb">${img}${ownBadge(r)}<span class="tbadge ${r.type === 'Exclusive' ? 'exc' : 'reg'}">${esc(r.type)}</span>${r.images.length > 1 ? `<span class="pcount" aria-label="${r.images.length} photos"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2 4.3 3.5H2.5A1.5 1.5 0 0 0 1 5v7.5A1.5 1.5 0 0 0 2.5 14h11a1.5 1.5 0 0 0 1.5-1.5V5a1.5 1.5 0 0 0-1.5-1.5h-1.8L10.5 2h-5ZM8 5.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" fill="currentColor"/></svg>${r.images.length}</span>` : ''}</div>
       <div class="cbody">
-        <div class="pills"><span class="pill st ${esc(r.status)}"><i></i>${esc(statusLabel(r.status))}</span>${delayed}${r.check && r.check.level !== 'confirmed' ? `<span class="pill chk ${r.check.level}">${CHECK[r.check.level]}</span>` : ''}</div>
+        <div class="pills"><span class="pill st ${esc(r.status)}"><i></i>${esc(statusLabel(r.status))}</span>${delayed}</div>
         <h3 title="${esc(r.name)}">${esc(r.name).replace(/ – /g, '\u00a0– ')}</h3>
         <div class="sku">${r.sku ? `<code>${esc(r.sku)}</code>` : ''}${r.make ? `<span>${esc(r.make)}</span>` : ''}</div>
         <div class="evt" title="${esc(evTxt)}">${esc(evTxt) || '&nbsp;'}</div>
@@ -344,10 +339,10 @@
     st.view = 'releases'; Object.assign(st, NO_FILTERS, { casting, own: 'missing', status: 'released' });
     renderAll(); toResults();
   }
-  const NO_FILTERS = { q: '', year: '', month: '', type: '', status: '', event: '', make: '', casting: '', check: '', own: '' };
+  const NO_FILTERS = { q: '', year: '', month: '', type: '', status: '', event: '', make: '', casting: '', own: '' };
   const NO_MATCH = () => `<div class="empty"><p>No releases match ${st.q ? `“${esc(st.q)}”` : 'these filters'}.</p><button type="button" class="btn" data-act="clear">Clear search and filters</button></div>`;
 
-  const filtering = () => !!(st.q || ['year', 'month', 'type', 'status', 'event', 'make', 'casting', 'check', 'own'].some(k => st[k]));
+  const filtering = () => !!(st.q || ['year', 'month', 'type', 'status', 'event', 'make', 'casting', 'own'].some(k => st[k]));
   // iPhones and iPads can delete what a site has saved after about a week without a visit, and collections are kept only there.
   // So people with cars saved there are asked to back up: once a day at most, and not while their last backup is still up to date.
   const onApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -591,7 +586,7 @@
 
   let qRaf = 0;
   $('#q').addEventListener('input', e => { cancelAnimationFrame(qRaf); qRaf = requestAnimationFrame(() => { st.q = e.target.value; renderView(); writeHash(); updateClear(); renderControls(); }); });
-  [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#fCasting', 'casting'], ['#fCheck', 'check'], ['#fOwn', 'own'], ['#sort', 'sort']]
+  [['#basis', 'basis'], ['#fYear', 'year'], ['#fMonth', 'month'], ['#fType', 'type'], ['#fStatus', 'status'], ['#fEvent', 'event'], ['#fMake', 'make'], ['#fCasting', 'casting'], ['#fOwn', 'own'], ['#sort', 'sort']]
     .forEach(([sel, k]) => $(sel).addEventListener('change', e => { st[k] = e.target.value; renderAll(); }));
   const DEFAULTS = Object.assign({}, st);
   for (const e of ['popstate', 'hashchange']) window.addEventListener(e, () => {   // after Back, Forward or a new address: show what it says

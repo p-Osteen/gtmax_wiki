@@ -369,10 +369,3 @@ button.prog-row:active{background:var(--panel-2)}
   .card{break-inside:avoid;border-color:#ccc}
   .thumb img{opacity:1!important}
 }
-
-/* How well a release is known */
-.pill.chk{font-weight:500;color:var(--muted);text-decoration:none}
-.pill.chk.confirmed{color:var(--ok)}
-.pill.chk.partial{color:var(--exc)}
-.pill.chk.unverified{color:var(--bad)}
-a.pill.chk:hover{text-decoration:underline;text-underline-offset:3px}

@@ -1,4 +1,4 @@
-const VERSION = 'gm-v1', IMAGES = 'gm-img1', BASE = new URL('./', self.location).pathname;   // /gtmax_wiki/ on GitHub Pages, / on this computer
+const VERSION = 'gm-v2', IMAGES = 'gm-img1', BASE = new URL('./', self.location).pathname;   // /gtmax_wiki/ on GitHub Pages, / on this computer
 const SHELL = ['/', '/css/style.css', '/css/page.css', '/js/site.js', '/js/search.js', '/js/app.js', '/js/car.js', '/data/releases.json', '/manifest.webmanifest', '/img/gm_logo.webp', '/img/icons/icon-192.png'].map(p => BASE + p.slice(1));
 
 self.addEventListener('install', e => {

@@ -35,69 +35,13 @@
       ],
       "barcode": "6976022312909",
       "description": "Loek Hartog’s car, run by Phantom Global Racing. GTMAX chose it as model 001 to honour the driver, who stopped his race in Shanghai to help a rival.",
+      "search": "Shanghai Round Damaged Version",
       "images": [
         "img/releases/001/1.webp",
         "img/releases/001/2.webp",
         "img/releases/001/3.webp",
         "img/releases/001/4.webp"
-      ],
-      "check": {
-        "level": "confirmed",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the livery and the number 001. GTMAX announced it on 15 September 2026 as its first numbered product.",
-          "GTMAX still described it as “Coming soon” in late December 2026."
-        ],
-        "shops": [
-          "Release in the first quarter of 2027. Distributors in the US and Japan give February 2027. In China, delivery was planned for the fourth quarter of 2026.",
-          "DiecastGrail already lists it as in stock, which does not agree with GTMAX’s own post.",
-          "M&J Toys and LiveCarModel call it the “Shanghai Round Damaged Version” and a limited edition. The code and the photo are those of this undamaged car."
-        ],
-        "unknown": [
-          "Exact release day",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "GTMAX, Instagram (15 September 2026)",
-            "url": "https://www.instagram.com/gtmax64official/p/DdTXr65iEjo/"
-          },
-          {
-            "name": "GTMAX, Instagram (December 2026)",
-            "url": "https://www.instagram.com/gtmax64official/reel/DhehWkHgVV2/"
-          },
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "M&J Toys (US distributor)",
-            "url": "https://www.mjtoysinc.com/product/preorder-gt-max-164-porsche-911-gt3-r-evo-2026-china-gt-phantom-global-racing-79-shanghai-round-damaged-version-limited-edition/"
-          },
-          {
-            "name": "Interallied (Japan distributor)",
-            "url": "http://www.interallied.co.jp/release/2026/11/21947"
-          },
-          {
-            "name": "Tsurumai Hobby (Japan)",
-            "url": "https://tsurumai-hobby.jp/maker/gtmax"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-164-porsche-911-gt3-r-evo-79-shanghai-2026/"
-          },
-          {
-            "name": "Daily Diecast (Singapore)",
-            "url": "https://dailydiecast.shop/PREORDER-GTMAX-Porsche-911-GT3-R-EVO-2026-China-GT-Shanghai-79-Loek-Hartog-p885081567"
-          },
-          {
-            "name": "LiveCarModel",
-            "url": "https://livecarmodel.com/products/1-64-gt-max-porsche-911-gt3-r-evo-2026-china-gt-phantom-global-racing-79-shanghai-round-damaged-version-diecast-car-model.html"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "002",
@@ -115,55 +59,13 @@
         "GTM002 (Japan)"
       ],
       "barcode": "6976022312916",
+      "search": "Hellcat Redeye",
       "images": [
         "img/releases/002/1.webp",
         "img/releases/002/2.webp",
         "img/releases/002/3.webp",
         "img/releases/002/4.webp"
-      ],
-      "check": {
-        "level": "partial",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the colour and the number 002, on GTMAX’s own product sheets."
-        ],
-        "shops": [
-          "Release in the first quarter of 2027. Distributors in the US and Japan give March 2027.",
-          "Japanese shops and DiecastGrail call it the SRT Hellcat Redeye or SRT Redeye Jailbreak."
-        ],
-        "unknown": [
-          "Announcement date",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "M&J Toys (US distributor)",
-            "url": "https://www.mjtoysinc.com/product/preorder-gt-max-164-2022-dodge-challenger-srt-jailbreak-combat-grey/"
-          },
-          {
-            "name": "Tsurumai Hobby (Japan)",
-            "url": "https://tsurumai-hobby.jp/maker/gtmax"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-164-2022-dodge-challenger-srt-redeye-jailbreak-002-combat-grey/"
-          },
-          {
-            "name": "Mobile Garage (Hong Kong)",
-            "url": "https://www.mobilegaragehk.com/products/gtmax-002-591004a-2022-dodge-challenger-srt-jailbreak-combat-grey"
-          },
-          {
-            "name": "GT Hobby Store",
-            "url": "https://gthobbystore.us/products/gtmax-1-64-2022-dodge-challenger-srt-jailbreak-combat-grey"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "003",
@@ -181,59 +83,13 @@
         "GTM003 (Japan)"
       ],
       "barcode": "6976022312923",
+      "search": "Hellcat Redeye",
       "images": [
         "img/releases/003/1.webp",
         "img/releases/003/2.webp",
         "img/releases/003/3.webp",
         "img/releases/003/4.webp"
-      ],
-      "check": {
-        "level": "partial",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the colour and the number 003, on GTMAX’s own product sheets."
-        ],
-        "shops": [
-          "Release in the first quarter of 2027. Distributors in the US and Japan give March 2027.",
-          "Japanese shops and DiecastGrail call it the SRT Hellcat Redeye or SRT Redeye Jailbreak."
-        ],
-        "unknown": [
-          "Announcement date",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "M&J Toys (US distributor)",
-            "url": "https://www.mjtoysinc.com/product/preorder-gt-max-164-2022-dodge-challenger-srt-jailbreak-silver-with-blue-racing-stripes/"
-          },
-          {
-            "name": "Interallied Star Shopping (Japan)",
-            "url": "https://shopping-interallied.com/"
-          },
-          {
-            "name": "Tsurumai Hobby (Japan)",
-            "url": "https://tsurumai-hobby.jp/maker/gtmax"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-164-2022-dodge-challenger-srt-redeye-jailbreak-003-silver-blue-stripes/"
-          },
-          {
-            "name": "Treasured Models",
-            "url": "https://treasuredmodels.com/products/pre-order-gt-max-dodge-2022-challenger-srt-jailbreak-silver-003-591004b-1-64-diecast"
-          },
-          {
-            "name": "GT Hobby Store",
-            "url": "https://gthobbystore.us/products/gtmax-1-64-2022-dodge-challenger-srt-jailbreak-silver-w-blue-stripes"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "004",
@@ -251,64 +107,13 @@
         "GTM004 (Japan)"
       ],
       "barcode": "6976022312718",
+      "search": "orange",
       "images": [
         "img/releases/004/1.webp",
         "img/releases/004/2.webp",
         "img/releases/004/3.webp",
         "img/releases/004/4.webp"
-      ],
-      "check": {
-        "level": "confirmed",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the livery and the number 004. GTMAX presented it on 26 November 2026.",
-          "Matte black with yellow stripes and nose, a display base and a clear acrylic cover."
-        ],
-        "shops": [
-          "Release in the first quarter of 2027. Distributors in the US and Japan give March 2027.",
-          "Several shops call the stripes orange. GTMAX says yellow."
-        ],
-        "unknown": [
-          "Exact release day",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "GTMAX, Instagram (26 November 2026)",
-            "url": "https://www.instagram.com/gtmax64official/p/DgOlEiSIBPl/"
-          },
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "M&J Toys (US distributor)",
-            "url": "https://www.mjtoysinc.com/product/preorder-gt-max-164-164-ford-gt40-mk1-black-with-yellow-racing-stripe-61/"
-          },
-          {
-            "name": "Interallied (Japan distributor)",
-            "url": "http://www.interallied.co.jp/release/2026/11/21947"
-          },
-          {
-            "name": "Tsurumai Hobby (Japan)",
-            "url": "https://tsurumai-hobby.jp/maker/gtmax"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-164-1969-ford-gt40-mk-i-61-black-yellow/"
-          },
-          {
-            "name": "Mobile Garage (Hong Kong)",
-            "url": "https://www.mobilegaragehk.com/products/gtmax-004-591006b-ford-gt40-mk1-1969-black-with-orange-stripes"
-          },
-          {
-            "name": "GT Hobby Store",
-            "url": "https://gthobbystore.us/products/gtmax-1-64-ford-gt40-mk1-1969-black-w-orange-stripes"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "005",
@@ -327,60 +132,13 @@
       ],
       "barcode": "6976022312725",
       "description": "The Phantom Global Racing car of Li Ning and Loek Hartog. The livery is based on the southern Chinese lion dance.",
+      "search": "Lion Dance Chinese New Year",
       "images": [
         "img/releases/005/1.webp",
         "img/releases/005/2.webp",
         "img/releases/005/3.webp",
         "img/releases/005/4.webp"
-      ],
-      "check": {
-        "level": "confirmed",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the livery and the number 005. GTMAX presented it on 30 November 2026.",
-          "Separate tow hook, pitot tube and exhaust vents, with a display base and a clear acrylic cover."
-        ],
-        "shops": [
-          "Release in the first quarter of 2027. Distributors in the US and Japan give March 2027.",
-          "Shops call it the Lion Dance or Chinese New Year edition. GTMAX calls the livery Awakened Lion."
-        ],
-        "unknown": [
-          "Exact release day",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "GTMAX, Instagram (30 November 2026)",
-            "url": "https://www.instagram.com/gtmax64official/p/DgYyhb1oe3I/"
-          },
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "M&J Toys (US distributor)",
-            "url": "https://www.mjtoysinc.com/product/preorder-gt-max-164-porsche-911-gt3-r-evo-2026-china-gt-sepang-round-chinese-new-year-lion-dance-edition-phantom-global-racing-79/"
-          },
-          {
-            "name": "Interallied (Japan distributor)",
-            "url": "http://www.interallied.co.jp/release/2026/11/21947"
-          },
-          {
-            "name": "Tsurumai Hobby (Japan)",
-            "url": "https://tsurumai-hobby.jp/maker/gtmax"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-164-porsche-911-gt3-r-79-awakened-lion-sepang-2026/"
-          },
-          {
-            "name": "GT Hobby Store",
-            "url": "https://gthobbystore.us/products/gtmax-1-64-porsche-911-gt3-r-evo-2026-china-gt-sepang-round-2026-chinese-new-year-lion-dance-edition-phantom-global-racing-79"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "006",
@@ -404,58 +162,7 @@
         "img/releases/006/2.webp",
         "img/releases/006/3.webp",
         "img/releases/006/4.webp"
-      ],
-      "check": {
-        "level": "confirmed",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the livery and the number 006. GTMAX presented it on 4 December 2026.",
-          "Photo-etched rear wing brackets, printed carbon texture, a display base and an acrylic case."
-        ],
-        "shops": [
-          "Release in the first quarter of 2027 according to most shops. M&J Toys gives March 2027 and the Japanese distributor gives April 2027."
-        ],
-        "unknown": [
-          "Exact release day",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "GTMAX, Instagram (4 December 2026)",
-            "url": "https://www.instagram.com/gtmax64official/p/DgjNSebCZ5H/"
-          },
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "M&J Toys (US distributor)",
-            "url": "https://www.mjtoysinc.com/product/preorder-gt-max-164-164-audi-r8-lms-gt3-evo-ii-2026-china-gt-bad-guy-racing-69/"
-          },
-          {
-            "name": "Interallied (Japan distributor)",
-            "url": "http://www.interallied.co.jp/release/2026/11/21947"
-          },
-          {
-            "name": "Tsurumai Hobby (Japan)",
-            "url": "https://tsurumai-hobby.jp/maker/gtmax"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-164-audi-r8-lms-gt3-evo-ii-69-bad-guy-racing-zhuhai/"
-          },
-          {
-            "name": "Treasured Models",
-            "url": "https://treasuredmodels.com/products/pre-order-gt-max-audi-r8-lms-gt3-evo-ii-006-591009c-1-64-diecast"
-          },
-          {
-            "name": "Amazon Japan",
-            "url": "https://www.amazon.co.jp/GTMAX-Audi-GTM006-Racing-China/dp/B0HRYQ1P7T"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "007",
@@ -472,38 +179,7 @@
         "img/releases/007/2.webp",
         "img/releases/007/3.webp",
         "img/releases/007/4.webp"
-      ],
-      "check": {
-        "level": "partial",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the colour and the number 007, on GTMAX’s own product sheets."
-        ],
-        "shops": [
-          "Pre-orders opened at the end of December 2026, with release in the second quarter of 2027."
-        ],
-        "unknown": [
-          "Announcement date",
-          "Factory code and barcode",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "GTMax Collectors Club, Instagram (December 2026)",
-            "url": "https://www.instagram.com/gtmaxcollectorsclub/p/Dhe80Jin1UC/"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-007-pagani-huayra-r-evo-roadster-white-blue/"
-          },
-          {
-            "name": "Castly, Tiny Torque (India)",
-            "url": "https://www.castly.co.in/shop/tiny-torque/gtmax-pagani-huayra-r-evo-roadster-white-blue-acrylic-007-14855"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "008",
@@ -520,38 +196,7 @@
         "img/releases/008/2.webp",
         "img/releases/008/3.webp",
         "img/releases/008/4.webp"
-      ],
-      "check": {
-        "level": "partial",
-        "unsure": [
-          "release_date"
-        ],
-        "official": [
-          "The model, the colour and the number 008, on GTMAX’s own product sheets."
-        ],
-        "shops": [
-          "Pre-orders opened at the end of December 2026, with release in the second quarter of 2027."
-        ],
-        "unknown": [
-          "Announcement date",
-          "Factory code and barcode",
-          "Production number"
-        ],
-        "sources": [
-          {
-            "name": "GTMax Collectors Club, Instagram (December 2026)",
-            "url": "https://www.instagram.com/gtmaxcollectorsclub/p/Dhe80Jin1UC/"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-008-pagani-huayra-r-evo-roadster-peacock-blue/"
-          },
-          {
-            "name": "Castly, Tiny Torque (India)",
-            "url": "https://www.castly.co.in/shop/tiny-torque/gtmax-pagani-huayra-r-evo-roadster-peacock-blue-acrylic-008-14856"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "EX-APA26-TOURBILLON",
@@ -567,42 +212,7 @@
       "images": [
         "img/releases/EX-APA26-TOURBILLON/1.webp",
         "img/releases/EX-APA26-TOURBILLON/2.webp"
-      ],
-      "check": {
-        "level": "confirmed",
-        "official": [
-          "The model, the finish, the limit of 999 pieces and the sale at the GTMAX booth from 16 to 18 October 2026.",
-          "GTMAX reported afterwards that it sold out fast."
-        ],
-        "shops": [
-          "Lift-off front and rear covers held by magnets."
-        ],
-        "unknown": [
-          "Product code and barcode"
-        ],
-        "sources": [
-          {
-            "name": "GTMAX, Instagram (8 October 2026)",
-            "url": "https://www.instagram.com/gtmax64official/p/DeQ0caBopL-/"
-          },
-          {
-            "name": "GTMAX, Instagram (October 2026)",
-            "url": "https://www.instagram.com/gtmax64official/p/DetHQd6iDp9/"
-          },
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "Whoopea",
-            "url": "https://whoopea.com/products/gtmax-1-64-bugatti-tourbillon-full-carbon-fiber-effect-apaxpo-foshan-exclusive"
-          },
-          {
-            "name": "eBay listing",
-            "url": "https://www.ebay.com/itm/840067188446"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "EX-HCFC26-R8",
@@ -620,41 +230,7 @@
         "img/releases/EX-HCFC26-R8/1.webp",
         "img/releases/EX-HCFC26-R8/2.webp",
         "img/releases/EX-HCFC26-R8/3.webp"
-      ],
-      "check": {
-        "level": "confirmed",
-        "official": [
-          "The two cars, the sale at the GTMAX booth from 30 October to 1 November 2026, and a limit of 1,500 (written as “1500 PCS” on the poster)."
-        ],
-        "shops": [
-          "Shops count the limit as 1,500 sets of two cars."
-        ],
-        "unknown": [
-          "Product code and barcode"
-        ],
-        "sources": [
-          {
-            "name": "GTMAX, Instagram (26 October 2026)",
-            "url": "https://www.instagram.com/gtmax64official/p/De-vav2oCiS/"
-          },
-          {
-            "name": "GTMAX, Instagram (November 2026)",
-            "url": "https://www.instagram.com/gtmax64official/reel/DfPBctBIZ5d/"
-          },
-          {
-            "name": "Syntax Diecast",
-            "url": "https://syntaxdiecast.com/news/gtmax-reveals-awakened-lion-porsche-911-gt3-r-evo-and-first-1-64-lineup/"
-          },
-          {
-            "name": "Daily Diecast (Singapore)",
-            "url": "https://dailydiecast.shop/PREORDER-GT-MAX-Phantom-Global-Racing-Audi-R8-LMS-GT3-EVO-II-15-&-16-Dual-Car-Box-Set-2026-Hobby-Culture-Festival-China-p880465564"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-audi-r8-lms-gt3-evo-ii-15-16-okayama-hcfc-2026-set/"
-          }
-        ]
-      }
+      ]
     },
     {
       "sku": "K004",
@@ -665,61 +241,15 @@
       "casting": "Tourbillon",
       "status": "released",
       "release_date": "December/2026",
-      "limited": "2,000 pcs",
       "packaging": "Hinged box with display base",
       "barcode": "6976022312640",
+      "search": "white silver grey gray",
       "images": [
         "img/releases/K004/1.webp",
         "img/releases/K004/2.webp",
         "img/releases/K004/3.webp",
         "img/releases/K004/4.webp"
-      ],
-      "check": {
-        "level": "partial",
-        "unsure": [
-          "sku",
-          "event",
-          "limited",
-          "release_date"
-        ],
-        "official": [
-          "The model and the colour, on GTMAX’s own product sheets and in a shared Instagram post of 16 December 2026 that shows the finished car."
-        ],
-        "shops": [
-          "The code K004, the limit of 2,000 pieces and the China region exclusivity come from shops in India. Shops elsewhere sell it without mentioning a limit.",
-          "Shops also call the colour white, grey or silver grey. It is the same car."
-        ],
-        "unknown": [
-          "Any statement by GTMAX about the limit or the region",
-          "Exact release day"
-        ],
-        "sources": [
-          {
-            "name": "maffminiatures with GTMAX, Instagram (16 December 2026)",
-            "url": "https://www.instagram.com/maffminiatures/p/DhBJqP_jRQV/"
-          },
-          {
-            "name": "Castly, Harvi Toy Corp (India)",
-            "url": "https://www.castly.co.in/shop/harvi-toy-corp/gtmax-bugatti-tourbillon-china-region-exclusive-limited-to-2000-pcs-only-box-box-k004-14675"
-          },
-          {
-            "name": "Castly, Diecast Circuit (India)",
-            "url": "https://www.castly.co.in/shop/diecast-circuit/gtmax-bugatti-tourbillon-grey-acrylic-k004-14640"
-          },
-          {
-            "name": "Daily Diecast (Singapore)",
-            "url": "https://dailydiecast.shop/PREORDER-GT-MAX-Bugatti-Tourbillion-White-p880684979"
-          },
-          {
-            "name": "DiecastGrail",
-            "url": "https://diecastgrail.com/product/gtmax-164-bugatti-tourbillon-metallic-grey/"
-          },
-          {
-            "name": "AliExpress listing",
-            "url": "https://www.aliexpress.com/item/1005013839806632.html"
-          }
-        ]
-      }
+      ]
     }
   ]
 }

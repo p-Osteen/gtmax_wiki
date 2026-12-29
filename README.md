@@ -25,12 +25,6 @@ Do not edit `r/`, `models/`, `img/thumbs/`, `img/tiny/`, `img/og/` or `sitemap.x
 - `name`, `type` (Regular or Exclusive), `event` (needed for exclusives), `make`, `casting`
 - `status` (announced, preorder or released; exclusives follow the dates of their event), `po_date`, `release_date` (`16/October/2026`, `November/2026` or `Q1/2027`)
 - `limited`, `packaging`, `description`, `images`
-- `check`: how well the release is known
-  - `level`: `confirmed` (GTMAX announced it), `partial` (GTMAX product images exist, the rest comes from shops) or `unverified` (shops or collectors only)
-  - `official`, `shops`, `unknown`: what GTMAX confirmed, what only shops say, and what nobody has announced
-  - `unsure`: fields shown with “reported by shops” in the table (`sku`, `event`, `limited`, `release_date`)
-  - `sources`: the pages it was read on
-
-What was researched, and what was left out, is in `RESEARCH.md`.
+- `search`: optional extra words that find the release in the search but are not shown, such as names shops use
 
 Photos belong to GTMAX and their respective owners.

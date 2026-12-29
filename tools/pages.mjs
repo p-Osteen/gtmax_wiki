@@ -146,18 +146,6 @@ function notes(n, here) {
   }).join('')}</div>${n.source ? `<p class="notes-src">Source${/;/.test(n.source) ? 's' : ''}: ${esc(n.source)}</p>` : ''}</section>`;
 }
 
-// "check": what GTMAX itself has said about a release, what only shops say, and what nobody has announced yet, with the pages it was read on
-const CHECK = {
-  confirmed: ['Confirmed by GTMAX', 'GTMAX has announced this release itself.'],
-  partial: ['Partly confirmed', 'GTMAX has published product images of this release, but no announcement with these details was found. The rest comes from shops and collectors.'],
-  unverified: ['Unverified', 'This release is known from shops or collectors only.']
-};
-function checked(c) {
-  const part = (tag, cls, list) => list && list.length ? `<div class="ckpart"><span class="ntag ${cls}">${tag}</span><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-  return `<section class="notes-sec check" id="check"><h2>Sources and verification</h2><p class="notes-lead">${CHECK[c.level][1]}</p>
-<div class="ckparts">${part('Confirmed by GTMAX', 'ok', c.official)}${part('Reported by shops', 'exc', c.shops)}${part('Not announced', 'none', c.unknown)}</div>${(c.sources || []).length ? `<p class="notes-src">Sources: ${c.sources.map(x => `<a class="kvlink" href="${esc(x.url)}" target="_blank" rel="nofollow noopener">${esc(x.name)}<span class="sr"> (opens in a new tab)</span></a>`).join(' · ')}</p>` : ''}</section>`;
-}
-
 for (const r of releases) {
   const id = idOf(r), ev = r.event && events.get(r.event), exclusive = r.type === 'Exclusive', model = modelsOf(r)[0];
   const group = model && models.get(slug(fullModel(r.make, model)));
@@ -165,7 +153,6 @@ for (const r of releases) {
   const what = exclusive ? ev && ev.dates ? `event exclusive from ${ev.name}` : 'exclusive' : 'regular release';
   const desc = cut([`${r.name}: GTMAX 1:64 diecast model, ${what}.`, r.sku && `Product code ${r.sku}.`, /\d/.test(when) && `${exclusive || r.status === 'released' ? 'Released' : 'Expected'} ${when}.`, r.limited && `Limited to ${r.limited}.`].filter(Boolean).join(' '), 160);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
-  const said = k => ((r.check || {}).unsure || []).includes(k) ? ' <span class="said">reported by shops</span>' : '';   // not from GTMAX itself
   const c = crumbs([['Home', '/'], ...(group ? [[group.name, `/models/${group.key}/`]] : [['All releases', '/r/']]), [r.name, relUrl(r)]]);
   const alt = `${r.name}, GTMAX 1:64 diecast`, images = r.images || [], n = r.notes;
   const others = group ? newest.filter(x => x !== r && group.list.includes(x)) : [];
@@ -187,7 +174,7 @@ for (const r of releases) {
     <div class="gthumbs">${photos.map((u, i) => `<button type="button" class="gthumb${i ? '' : ' on'}" data-act="gPick" data-id="${i}" aria-label="Show photo ${i + 1}"><img src="/${esc(tinyOf(u))}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}` : '<div class="gmain"><div class="noimg">Image not available</div></div>'}
   </div>
   <div class="cinfo">
-    <p class="cpills"><span class="pill type ${esc(r.type)}">${esc(r.type)}</span><span class="pill st ${STATUS[r.status] ? r.status : 'released'}"${exclusive && from ? ` data-event="${from}|${to}|${r.delayed ? 1 : ''}"` : ''}><i></i>${status}</span>${r.delayed && r.status !== 'released' ? '<span class="pill delayed">Delayed</span>' : ''}${r.check ? `<a class="pill chk ${r.check.level}" href="#check">${CHECK[r.check.level][0]}</a>` : ''}</p>
+    <p class="cpills"><span class="pill type ${esc(r.type)}">${esc(r.type)}</span><span class="pill st ${STATUS[r.status] ? r.status : 'released'}"${exclusive && from ? ` data-event="${from}|${to}|${r.delayed ? 1 : ''}"` : ''}><i></i>${status}</span>${r.delayed && r.status !== 'released' ? '<span class="pill delayed">Delayed</span>' : ''}</p>
     <h1>${tidy(r.name)}</h1>
     <div class="own-row" role="group" aria-label="My collection">
       <button type="button" class="ownbtn have" data-act="own" data-id="have" aria-pressed="false">${HAVE}<span><span class="verb">Add to </span>collection</span></button>
@@ -195,19 +182,18 @@ for (const r of releases) {
       <button type="button" class="ownbtn sharebtn" data-act="share" aria-label="Share this release" title="Share">${SHARE}</button>
     </div>
     <dl class="kv">${[
-      r.sku ? `<dt>Product code</dt><dd class="sku">${esc(r.sku)}${said('sku')}</dd>` : '',
+      r.sku ? `<dt>Product code</dt><dd class="sku">${esc(r.sku)}</dd>` : '',
       row('Other codes', esc((r.codes || []).join(', '))), row('Barcode', esc(r.barcode)),
       row('Model', [r.make && link('make', r.make), modelsOf(r).map(m => link('casting', m)).join(' / ')].filter(Boolean).join(' · ')),
       exclusive ? '' : row('Pre-order date', esc(monthYear(r.po_date))),
-      row('Release date', esc(when) + said('release_date')),
-      exclusive && ev ? row(ev.dates ? 'Event' : 'Availability', [link('event', ev.id, ev.name) + said('event'), eventMonths(ev) !== when && esc(eventMonths(ev)), esc(ev.location)].filter(Boolean).join('<br>')) : '',
-      row('Limited to', r.limited && esc(r.limited) + said('limited')), row('Packaging', esc(r.packaging)),
+      row('Release date', esc(when)),
+      exclusive && ev ? row(ev.dates ? 'Event' : 'Availability', [link('event', ev.id, ev.name), eventMonths(ev) !== when && esc(eventMonths(ev)), esc(ev.location)].filter(Boolean).join('<br>')) : '',
+      row('Limited to', r.limited && esc(r.limited)), row('Packaging', esc(r.packaging)),
       r.chase && !/^no$/i.test(r.chase) ? row('Chase chance', esc(r.chase)) : ''].join('')}</dl>
     ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
   </div>
 </div>
 ${n && (n.variants || []).length ? notes(n, id) : ''}
-${r.check ? checked(r.check) : ''}
 ${others.length ? `<section class="versions"><div class="vhead"><h2>More ${esc(group.name)} releases</h2>${others.length > 4 ? `<a class="kvlink${others.length > 6 ? '' : ' tab-only'}" href="${esc(filter('casting', model))}">View all ${others.length + 1}</a>` : ''}</div>
 <div class="vrow">${others.map(x => `<a class="vcard" href="${esc(relUrl(x))}" data-id="${esc(idOf(x))}"><span class="vimg">${thumbOf(x) ? `<img src="/${esc(thumbOf(x))}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="vname">${tidy(shortName(x))}</span><span class="vmeta">${esc([x.sku, x.type === 'Exclusive' && 'Exclusive'].filter(Boolean).join(' · '))}</span></a>`).join('')}</div></section>` : ''}
 <nav class="cstep" aria-label="Browse releases">${[['prev', near[0], `${PREV}<span>Previous</span>`, 'Previous release'], ['next', near[1], `<span>Next</span>${NEXT}`, 'Next release']].map(([k, x, text, label]) => `<a class="btn"${x ? ` href="${esc(relUrl(x))}"` : ''} data-go="${k}" aria-label="${label}">${text}</a>`).join(`<span class="cstep-n">${at + 1} / ${newest.length}</span>`)}</nav>`
