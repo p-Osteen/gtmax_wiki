@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A database of GTMAX (GT MAX) 1:64 diecast models from Porsche, Bugatti, Audi, Pagani, Ford and Dodge, with photos, product codes, release dates, pre-orders and exclusives.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<title>GTMAX Wiki: 1:64 Diecast Release Database</title>
+<link rel="icon" href="./favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="./img/icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./img/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="GTMAX Wiki">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GTMAX Wiki">
+<meta property="og:title" content="GTMAX Wiki: 1:64 Diecast Release Database">
+<meta property="og:description" content="A database of GTMAX (GT MAX) 1:64 diecast models from Porsche, Bugatti, Audi, Pagani, Ford and Dodge, with photos, product codes, release dates, pre-orders and exclusives.">
+<meta property="og:url" content="https://p-osteen.github.io/gtmax_wiki/">
+<meta property="og:image" content="https://p-osteen.github.io/gtmax_wiki/img/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GTMAX Wiki","alternateName":["GT-MAX Wiki","GT MAX Wiki"],"url":"https://p-osteen.github.io/gtmax_wiki/"}</script>
+<link rel="canonical" href="https://p-osteen.github.io/gtmax_wiki/">
+<script src="./js/site.js"></script>
+<link rel="preload" href="./data/releases.json" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#" data-view="releases">
+      <img class="logo" src="./img/gm_logo.webp" alt="" width="32" height="32">
+      <strong>GTMAX Wiki</strong>
+    </a>
+    <nav class="tabs" id="tabs">
+      <button data-view="releases" class="active">All<span class="wide">releases</span> <span class="tcount" data-count="releases"></span></button>
+      <button data-view="regular">Regular <span class="tcount" data-count="regular"></span></button>
+      <button data-view="exclusive">Exclusives <span class="tcount" data-count="exclusive"></span></button>
+      <button data-view="collection"><span class="wide">My </span><span class="cap">collection</span> <span class="tcount" data-count="collection"></span></button>
+    </nav>
+    <button type="button" class="theme-btn" id="themeBtn" data-act="theme" aria-label="Switch theme" title="Switch theme">
+      <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="sr">GTMAX Wiki: 1:64 diecast release database</h1>
+  <p class="intro">GTMAX Wiki is an unofficial fan database of GTMAX (GT MAX) 1:64 releases.</p>
+  <section id="stats" class="stats" aria-label="Catalogue summary"></section>
+  <section id="controls" class="controls">
+    <div class="row">
+      <div class="search">
+        <svg class="search-ico" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5a5.5 5.5 0 1 0 3.4 9.8l3.4 3.4 1.1-1.1-3.4-3.4A5.5 5.5 0 0 0 7 1.5Zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z" fill="currentColor"/></svg>
+        <input id="q" type="search" placeholder="Search name, model or code" autocomplete="off" aria-label="Search releases" aria-keyshortcuts="/">
+      </div>
+      <select id="jump" class="jump" aria-label="Jump to a month or event"></select>
+      <button id="filtersBtn" type="button" class="btn" data-act="filters" aria-expanded="false" aria-controls="filters"><span id="filtersLbl">Filters</span><svg class="chev" width="11" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="seg" role="group" aria-label="Layout">
+        <button type="button" data-act="layout" data-id="grid" aria-label="Grid view" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor"/></svg></button>
+        <button type="button" data-act="layout" data-id="list" aria-label="List view" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <div class="row filters" id="filters">
+      <label>Group by
+        <select id="basis"><option value="release">Release date</option><option value="po">Pre-order date</option></select>
+      </label>
+      <label>Year <select id="fYear"></select></label>
+      <label>Month <select id="fMonth"></select></label>
+      <label>Type
+        <select id="fType"><option value="">All</option><option>Regular</option><option>Exclusive</option></select>
+      </label>
+      <label>Status
+        <select id="fStatus"><option value="">All</option><option value="announced">Announced</option><option value="preorder">Pre-order</option><option value="released">Released</option><option value="upcoming">Upcoming event</option><option value="live">Event ongoing</option></select>
+      </label>
+      <label>Event <select id="fEvent"></select></label>
+      <label>Make <select id="fMake"></select></label>
+      <label>Model <select id="fCasting"></select></label>
+      <label>Information
+        <select id="fCheck"><option value="">All</option><option value="confirmed">Confirmed by GTMAX</option><option value="partial">Partly confirmed</option><option value="unverified">Unverified</option></select>
+      </label>
+      <label>My collection <select id="fOwn"></select></label>
+      <label>Sort
+        <select id="sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option><option value="sku">Product code (within month)</option></select>
+      </label>
+      <button id="clearBtn" type="button" class="btn">Clear filters</button>
+    </div>
+    <div id="chips" class="chips" aria-label="Active filters"></div>
+  </section>
+
+  <div id="problems" class="problems hidden" role="alert"></div>
+
+  <section id="view"></section>
+  <noscript><p><a href="./r/">View all releases by model</a></p></noscript>
+</main>
+
+<button id="toTop" type="button" class="totop" data-act="top" aria-label="Back to top" tabindex="-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5 4.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<footer class="wrap foot">
+  <span id="snap"></span><a href="./r/">All releases by model</a> · Unofficial fan site. Images belong to their owners.
+</footer>
+
+<dialog id="tip" aria-labelledby="tipName"><h2 id="tipName">Back up your collection</h2>
+<p>iPhones and iPads may delete saved data if the wiki is not opened for about a week. A backup file lets you restore your collection at any time.</p>
+<div><button type="button" class="btn" data-act="tip">Not now</button><button type="button" class="btn main" data-act="tip" data-id="save">Save backup</button></div></dialog>
+
+<script src="./js/search.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
