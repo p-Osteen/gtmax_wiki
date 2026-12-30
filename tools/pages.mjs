@@ -94,8 +94,8 @@ function shell({ title, desc, path, img, alt, type = 'website', head = '', body,
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="${esc(url)}">
-<link rel="icon" type="image/png" href="/img/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/img/icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png?v=2">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="GTMAX Wiki">
 <meta property="og:title" content="${esc(title.replace(/ \| GTMAX( Wiki)?$/, ''))}">
@@ -128,7 +128,7 @@ ${body}
 }
 const out = new Map(), save = (path, html) => out.set(`${path}/index.html`, html);
 
-const siteImg = `${SITE}img/og/site.jpg`;
+const siteImg = `${SITE}img/og/logo.jpg`;
 const urls = [{ loc: SITE }, { loc: `${SITE}r/` }];
 
 const STATUS = { announced: 'Announced', preorder: 'Pre-order', released: 'Released' };

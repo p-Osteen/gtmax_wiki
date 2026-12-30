@@ -94,27 +94,23 @@ def main():
     with open("data/releases.json", encoding="utf-8") as fh:
         data = json.load(fh)
     os.makedirs("img/og", exist_ok=True)
-    leads = []
     for r in data.get("releases", []):
         rid = r.get("id") or r.get("sku")
         src = lead_image(r)
         if not rid or not src or src.startswith("http") or not os.path.exists(src):
             continue
-        leads.append((r, src))
         dst = os.path.join("img/og", re.sub(r"[^A-Za-z0-9_.-]", "_", rid) + ".jpg")
         if stale(src, dst) or stale("data/releases.json", dst):
             fit_on_white(open_rgb(src), OG_W, OG_H).save(dst, "JPEG", quality=84, optimize=True, progressive=True)
             made_o += 1
 
-    if not os.path.exists("img/og/site.jpg"):
-        picks = [src for r, src in leads if r.get("type") == "Regular"][:4]
-        if picks:
-            site = Image.new("RGB", (OG_W, OG_H), (255, 255, 255))
-            cw, ch = OG_W // 2, OG_H // 2
-            for i, src in enumerate(picks):
-                tile = fit_on_white(open_rgb(src), cw, ch, margin=18)
-                site.paste(tile, ((i % 2) * cw, (i // 2) * ch))
-            site.save("img/og/site.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+    # The preview of the home page and "All releases": the GTMAX logo. Narrower than OG_H, so apps that cut a square from the middle keep all of it
+    if stale("img/gtmax_logo.png", "img/og/logo.jpg"):
+        logo = Image.open("img/gtmax_logo.png").convert("RGBA")
+        logo = logo.resize((580, round(logo.height * 580 / logo.width)), Image.LANCZOS)
+        site = Image.new("RGB", (OG_W, OG_H), (0, 0, 0))
+        site.paste(logo, ((OG_W - logo.width) // 2, (OG_H - logo.height) // 2), logo)
+        site.save("img/og/logo.jpg", "JPEG", quality=92, subsampling=0, optimize=True, progressive=True)
 
     print(f"thumbnails made: {made_t}, previews made: {made_o}" + (f", hidden data removed from {cleaned} photos" if cleaned else ""))
 
