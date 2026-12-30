@@ -196,3 +196,5 @@
 @media (prefers-reduced-transparency:reduce){.own-row{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media print{.cbar,.own-row,.gthumbs,.gnav,.gzoom,.gpos,.versions,.cstep,.tback{display:none!important}}
 @media (max-width:350px){.from-list .cstep-n{display:none}}
+/* the page edge is narrower here (.wrap in style.css) */
+@media (max-width:360px){.gallery{margin:0 calc(-1*var(--s3))}.vrow{margin:0 calc(-1*var(--s3));padding:0 var(--s3) var(--s1)}}

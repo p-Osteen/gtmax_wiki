@@ -114,7 +114,7 @@ ${head}
 </head>
 <body${car && ' class="is-car"'}>
 <header class="top"><div class="wrap top-inner">
-  ${car && `<a class="tback" href="/" data-act="back">${PREV}<span>All releases</span></a>`}<a class="brand" href="/"><img class="logo" src="/img/gm_logo.webp" alt="" width="32" height="32"><strong>GTMAX Wiki</strong></a>
+  ${car && `<a class="tback" href="/" data-act="back">${PREV}<span>All releases</span></a>`}<a class="brand" href="/"><img class="logo" src="/img/gtmax_logo.webp" alt="GTMAX" width="300" height="63"> <strong>Wiki</strong></a>
   <nav class="tabs"><a href="/">All<span class="wide">releases</span> <span class="tcount">${releases.length}</span></a><a href="/#view=regular">Regular <span class="tcount">${releases.length - exclusives}</span></a><a href="/#view=exclusive">Exclusives <span class="tcount">${exclusives}</span></a><a href="/#view=collection"><span class="wide">My </span><span class="cap">collection</span> <span class="tcount" id="myCount"></span></a></nav>
   <button type="button" class="theme-btn" id="themeBtn" data-act="theme" aria-label="Switch theme" title="Switch theme">${THEME}</button>
 </div></header>

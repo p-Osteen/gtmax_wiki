@@ -1,5 +1,5 @@
-const VERSION = 'gm-v3', IMAGES = 'gm-img1', BASE = new URL('./', self.location).pathname;   // /gtmax_wiki/ on GitHub Pages, / on this computer
-const SHELL = ['/', '/css/style.css', '/css/page.css', '/js/site.js', '/js/search.js', '/js/app.js', '/js/car.js', '/data/releases.json', '/manifest.webmanifest', '/img/gm_logo.webp', '/img/icons/icon-192.png?v=2'].map(p => BASE + p.slice(1));
+const VERSION = 'gm-v4', IMAGES = 'gm-img1', BASE = new URL('./', self.location).pathname;   // /gtmax_wiki/ on GitHub Pages, / on this computer
+const SHELL = ['/', '/css/style.css', '/css/page.css', '/js/site.js', '/js/search.js', '/js/app.js', '/js/car.js', '/data/releases.json', '/manifest.webmanifest', '/img/gtmax_logo.webp', '/img/icons/icon-192.png?v=2'].map(p => BASE + p.slice(1));
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
